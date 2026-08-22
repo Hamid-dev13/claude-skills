@@ -1,0 +1,111 @@
+# claude-skills
+
+Mes skills [Claude Code](https://claude.com/claude-code) — les procédures que j'ai extraites de
+sessions de travail réelles pour ne pas les repayer deux fois.
+
+Ce dépôt n'est pas une collection d'astuces. C'est une méthode, et les skills en sont les
+exemples.
+
+---
+
+## Le problème que ça résout
+
+Un agent qui découvre une procédure la redécouvre à chaque fois. Il refait les mêmes détours,
+retombe dans les mêmes pièges, et repart sur les mêmes fausses pistes — parce que rien de ce
+qu'il a appris la fois précédente n'a été écrit quelque part.
+
+Un skill, c'est ce quelque part. Un dossier, un fichier `SKILL.md`, un en-tête qui décrit quand
+l'utiliser. Claude le charge tout seul quand le contexte s'y prête.
+
+La partie intéressante n'est pas le format. C'est de savoir **ce qui mérite d'y figurer**.
+
+## Quand un skill mérite d'exister
+
+Ma règle tient en une phrase : **un skill naît d'une session qui a mal tourné.**
+
+Pas d'une documentation qu'on recopie — elle existe déjà, et mieux écrite. Ce qui mérite d'être
+encodé, c'est précisément ce qu'aucune documentation ne dit :
+
+- **Le piège qui coûte une heure.** Le paquet dont le nom a changé, l'option qui n'accepte que
+  les majuscules, le timeout que personne ne documente.
+- **Le symptôme trompeur.** Le message d'erreur qui accuse le matériel alors que le vrai coupable
+  est ailleurs. C'est le contenu le plus précieux : il évite les fausses pistes, qui coûtent bien
+  plus cher que les vraies pannes.
+- **Ce qu'il faut vérifier avant de commencer.** L'irréversible, le bloquant, ce qui transforme
+  une manipulation de routine en dégât permanent.
+- **Ce qu'il ne faut pas proposer.** Une bonne idée en apparence qui aggrave la situation.
+
+Et symétriquement, ce qui n'a rien à y faire : ce que le modèle sait déjà, ce que le code raconte
+mieux, et tout ce qui n'est vrai qu'une seule fois.
+
+## Trois principes d'écriture
+
+**Écrire le pourquoi, pas seulement le quoi.** Une instruction sans raison est une instruction
+qu'on contourne dès que le contexte change d'un pouce. `vps-ops` consacre sa section la plus
+longue à expliquer pourquoi un refus doit être rapporté plutôt que contourné — c'est ce
+paragraphe qui tient, pas la liste d'interdictions.
+
+**Nommer les symptômes, pas seulement les causes.** Un agent rencontre d'abord un message
+d'erreur. Un skill utile part de ce message et remonte vers la cause, jamais l'inverse.
+
+**Rester honnête sur la portée.** Un skill est une aide, pas une sécurité. Il vit du côté client,
+c'est-à-dire du même côté que ce dont on se protège. L'écrire noir sur blanc évite de le
+présenter pour ce qu'il n'est pas.
+
+---
+
+## Les skills
+
+### [`vps-ops`](skills/vps-ops/) — diagnostiquer un serveur derrière un accès volontairement bridé
+
+Un compte SSH qui n'autorise que trois commandes en lecture seule. Le skill décrit la méthode de
+diagnostic — vue d'ensemble, puis inspection, les logs en dernier — et surtout la conduite à
+tenir face à un refus.
+
+*Ce qu'il illustre :* comment écrire une contrainte pour qu'elle soit respectée plutôt que
+contournée. Un refus d'accès y est présenté comme une information de conception, pas comme un
+obstacle : le service a été écarté parce que ses logs contiennent des identifiants. Le skill
+ferme explicitement les trois échappatoires qu'un agent serviable trouverait tout seul — changer
+de compte, élargir l'allowlist, passer par un chemin détourné.
+
+Il contient aussi trois pièges de lecture qui m'ont déjà coûté du temps, dont celui-ci :
+`unhealthy` ne veut pas dire en panne. Une sonde qui interroge `localhost` peut résoudre en IPv6
+et échouer face à un service parfaitement sain lié en IPv4.
+
+### [`ios-restore`](skills/ios-restore/) — restaurer un iPhone ou iPad verrouillé depuis Linux
+
+Réinitialiser un appareil iOS sans Mac ni Windows, y compris bloqué sur « iPhone indisponible ».
+
+*Ce qu'il illustre :* la condensation d'une session ratée en procédure fiable. Le diagnostic
+d'origine est parti sur trois fausses pistes — le câble, le port USB, puis une VM Windows — avant
+que la vraie cause apparaisse dans les traces : **le mode récupération d'iOS expire après une
+dizaine de minutes sans commande.** Comme l'outil télécharge d'abord 8,7 Go de firmware,
+l'appareil décrochait avant même le début de la restauration, et les erreurs remontées
+(`Device is in an invalid state`, `Unable to get SHSH blobs`) accusaient le matériel ou Apple.
+
+Le skill inverse l'ordre des opérations — télécharger d'abord, restaurer ensuite depuis le
+fichier local — et documente le piège en amont qui brouillait tout : le mode restreint USB rend
+un appareil verrouillé invisible, ce qui est indiscernable d'un port mort.
+
+---
+
+## Installation
+
+```bash
+git clone https://github.com/Hamid-dev13/claude-skills.git
+cp -r claude-skills/skills/<nom> ~/.claude/skills/
+```
+
+Les skills sont chargés au démarrage de Claude Code. Un `SKILL.md` se réduit à un en-tête YAML —
+`name` et `description` — suivi du contenu en Markdown. La `description` est ce que Claude lit
+pour décider de charger le skill : elle doit énumérer les situations déclenchantes, pas résumer
+le contenu.
+
+## Ce que ce dépôt ne contient pas
+
+Mes skills liés à mon activité et à ma ligne éditoriale restent privés. Seuls figurent ici ceux
+dont la méthode est transposable.
+
+## Licence
+
+MIT — voir [LICENSE](LICENSE).
