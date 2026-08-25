@@ -87,6 +87,30 @@ Le skill inverse l'ordre des opérations — télécharger d'abord, restaurer en
 fichier local — et documente le piège en amont qui brouillait tout : le mode restreint USB rend
 un appareil verrouillé invisible, ce qui est indiscernable d'un port mort.
 
+### [`questionnaire`](skills/questionnaire/) — faire remplir ce qu'on ne peut pas trancher seul
+
+Transforme une question hors de portée en document Markdown qu'on transmet à la personne qui
+détient l'information, à remplir en asynchrone ou à deux en réunion.
+
+*Ce qu'il illustre :* une inversion que je n'aurais pas trouvée seul — **il n'interroge que
+l'envoi, jamais le sujet.** Le réflexe d'un agent à qui on annonce « je ne sais pas répondre à
+ça », c'est de poser quinze questions sur le sujet : donc quinze questions sans réponse, puisque
+c'est précisément le point aveugle. Ce skill n'en pose que deux, auxquelles on peut toujours
+répondre — à qui ça part, et ce qu'il faut récupérer. Les questions du document visent ensuite
+l'écart entre les deux.
+
+Le reste est une leçon de mise en forme : une question porte une seule idée, le *pourquoi ça
+compte* n'apparaît que là où la question pourrait être mal lue — partout ailleurs c'est du
+remplissage — et le document énonce qu'un « je ne sais pas » est une réponse utile, ce qui est
+ce qui fait revenir un questionnaire rempli plutôt qu'ignoré.
+
+**Ce n'est pas ma méthode.** C'est l'adaptation française de
+[`to-questionnaire`](https://github.com/mattpocock/skills) de Matt Pocock (MIT), et le seul skill
+de ce dépôt que je n'ai pas écrit. La traduction n'est pas cosmétique : le modèle d'origine a ses
+intitulés en dur en anglais, et un questionnaire part chez un destinataire réel qui, ici, ne lit
+pas l'anglais. Un skill dont la sortie est un document à transmettre porte la langue de ce
+document — c'est le seul cas où traduire un skill est autre chose qu'un caprice.
+
 ---
 
 ## Les commandes
@@ -149,3 +173,6 @@ figurent ici ceux dont la méthode est transposable.
 ## Licence
 
 MIT — voir [LICENSE](LICENSE).
+
+Le skill `questionnaire` est dérivé de [mattpocock/skills](https://github.com/mattpocock/skills),
+lui aussi sous MIT ; le crédit figure en pied du fichier.
