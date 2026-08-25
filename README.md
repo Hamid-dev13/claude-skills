@@ -1,7 +1,7 @@
 # claude-skills
 
-Mes skills [Claude Code](https://claude.com/claude-code) — les procédures que j'ai extraites de
-sessions de travail réelles pour ne pas les repayer deux fois.
+Mes skills et commandes [Claude Code](https://claude.com/claude-code) — les procédures que j'ai
+extraites de sessions de travail réelles pour ne pas les repayer deux fois.
 
 Ce dépôt n'est pas une collection d'astuces. C'est une méthode, et les skills en sont les
 exemples.
@@ -89,11 +89,46 @@ un appareil verrouillé invisible, ce qui est indiscernable d'un port mort.
 
 ---
 
+## Les commandes
+
+Un skill se déclenche tout seul quand le contexte s'y prête. Une commande, c'est l'inverse : elle
+ne part que si je la tape. Ce n'est pas une nuance de format, c'est une différence de nature — un
+skill encode une procédure, une commande encode une **posture de départ**.
+
+Ce qui change les critères d'écriture. Un skill qui n'apprend rien au modèle est du bruit. Une
+commande, elle, n'a jamais eu vocation à apprendre quoi que ce soit : son travail est de fixer le
+cadre d'un tour de conversation, et le faire en cinq lignes vaut mieux qu'en cinquante.
+
+### [`analyse`](commands/analyse.md) — comprendre avant de coder
+
+Fait analyser l'architecture, la stack et l'organisation d'un projet, puis s'arrête. Prend en
+argument optionnel un sujet à cibler.
+
+*Ce qu'il illustre :* le seul contenu qui compte tient dans deux instructions —
+`N'écris aucun code à cette étape` et `attends que je réagisse`. Tout le reste est du décor. Ce
+que ça corrige n'est pas un manque de connaissance, c'est un réflexe : un agent à qui on décrit un
+projet commence à l'implémenter, et une fois qu'il a produit du code, la discussion porte sur ce
+code au lieu de porter sur le problème.
+
+**C'est volontairement minimal, et c'est un choix, pas un brouillon.** Pas de méthode d'exploration
+imposée, pas de liste de fichiers à lire en premier, pas de checklist de vérification. Chaque
+contrainte ajoutée ici serait de la friction payée à chaque invocation, pour un gain qui dépend
+entièrement du projet en face.
+
+En contrepartie, cette commande **déporte la charge du cadrage sur le développeur**. Sans argument,
+sur un dépôt un peu gros, elle produit un tour d'horizon tiède — vrai, mais sans intérêt. Elle ne
+donne son plein effet que si on sait déjà nommer ce qu'on cherche : `/analyse la couche
+d'authentification` vaut dix fois `/analyse`. Un outil qui ne compense pas une demande floue, et
+qui l'assume.
+
+---
+
 ## Installation
 
 ```bash
 git clone https://github.com/Hamid-dev13/claude-skills.git
-cp -r claude-skills/skills/<nom> ~/.claude/skills/
+cp -r claude-skills/skills/<nom> ~/.claude/skills/      # skills
+cp claude-skills/commands/<nom>.md ~/.claude/commands/   # commandes
 ```
 
 Les skills sont chargés au démarrage de Claude Code. Un `SKILL.md` se réduit à un en-tête YAML —
@@ -101,10 +136,15 @@ Les skills sont chargés au démarrage de Claude Code. Un `SKILL.md` se réduit 
 pour décider de charger le skill : elle doit énumérer les situations déclenchantes, pas résumer
 le contenu.
 
+Les commandes vivent dans `~/.claude/commands/` et s'invoquent par le nom du fichier — `analyse.md`
+devient `/analyse`. Leur en-tête accepte `description` et `argument-hint`. Dans le corps,
+`$ARGUMENTS` reçoit l'intégralité de ce qui suit la commande, là où `$1` s'arrête au premier mot —
+une erreur qui passe inaperçue jusqu'au jour où l'argument compte plus d'un mot.
+
 ## Ce que ce dépôt ne contient pas
 
-Mes skills liés à mon activité et à ma ligne éditoriale restent privés. Seuls figurent ici ceux
-dont la méthode est transposable.
+Mes skills et commandes liés à mon activité et à ma ligne éditoriale restent privés. Seuls
+figurent ici ceux dont la méthode est transposable.
 
 ## Licence
 
