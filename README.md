@@ -87,6 +87,26 @@ Le skill inverse l'ordre des opérations — télécharger d'abord, restaurer en
 fichier local — et documente le piège en amont qui brouillait tout : le mode restreint USB rend
 un appareil verrouillé invisible, ce qui est indiscernable d'un port mort.
 
+### [`recette-etape`](skills/recette-etape/) — vérifier qu'une étape est finie plutôt que le supposer
+
+La recette au curl d'une feature backend qu'on vient de terminer : écrire les cas et leurs
+résultats attendus, lancer, comparer, corriger, recommencer jusqu'à ce que tout passe.
+
+*Ce qu'il illustre :* écrire une procédure contre un biais plutôt que contre un piège technique.
+Les deux skills précédents encodent des pièges — un mode qui expire, une sonde qui résout en
+IPv6. Celui-ci encode une façon de se tromper soi-même : **une fois qu'on a vu la réponse, on ne
+peut plus juger honnêtement si elle est correcte.** On la trouve plausible, ce qui n'est pas la
+même chose. D'où la règle qui structure tout le reste — les attendus s'écrivent avant de lancer
+la première commande.
+
+La contrainte qui justifie à elle seule son existence tient en une ligne : en cas d'écart, on
+corrige le code, pas l'attendu. Modifier une attente n'est permis qu'en expliquant pourquoi elle
+était fausse, et en le disant dans le rapport. C'est la dérive naturelle de toute recette laissée
+à elle-même, et elle produit des étapes « validées » qui ne marchent pas.
+
+Il ferme aussi la sortie la plus tentante : annoncer une étape terminée avec un cas rouge. Six
+cas sur sept est une information ; « c'est bon » n'en est pas une.
+
 ### [`questionnaire`](skills/questionnaire/) — faire remplir ce qu'on ne peut pas trancher seul
 
 Transforme une question hors de portée en document Markdown qu'on transmet à la personne qui
