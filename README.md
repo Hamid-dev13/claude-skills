@@ -172,18 +172,43 @@ qui l'assume.
 ```bash
 git clone https://github.com/Hamid-dev13/claude-skills.git
 cp -r claude-skills/skills/<nom> ~/.claude/skills/      # skills
-cp claude-skills/commands/<nom>.md ~/.claude/commands/   # commandes
+mkdir -p ~/.claude/commands
+cp claude-skills/commands/<nom>.md ~/.claude/commands/  # commandes
 ```
 
-Les skills sont chargés au démarrage de Claude Code. Un `SKILL.md` se réduit à un en-tête YAML —
-`name` et `description` — suivi du contenu en Markdown. La `description` est ce que Claude lit
-pour décider de charger le skill : elle doit énumérer les situations déclenchantes, pas résumer
-le contenu.
+`~/.claude/commands/` n'existe pas tant qu'on n'a jamais installé de commande, et `cp` vers un
+dossier absent échoue — d'où le `mkdir -p`.
 
-Les commandes vivent dans `~/.claude/commands/` et s'invoquent par le nom du fichier — `analyse.md`
-devient `/analyse`. Leur en-tête accepte `description` et `argument-hint`. Dans le corps,
-`$ARGUMENTS` reçoit l'intégralité de ce qui suit la commande, là où `$1` s'arrête au premier mot —
-une erreur qui passe inaperçue jusqu'au jour où l'argument compte plus d'un mot.
+**Pas besoin de redémarrer Claude Code.** Un skill ou une commande posé pendant une session en
+cours est détecté sans rien relancer ; un skill peut demander un tour de conversation de plus
+qu'une commande avant d'apparaître. Inutile donc de conclure à un échec d'installation parce que
+le `/` ne complète pas dans la seconde.
+
+Les deux s'invoquent en tapant `/` suivi du nom, mais ils ne se ressemblent que là. Une commande
+ne part **que** si on la tape. Un skill a une seconde porte d'entrée : sa `description` est ce que
+Claude lit pour décider de le charger tout seul, et elle doit donc énumérer les situations
+déclenchantes plutôt que résumer le contenu. Ajouter `disable-model-invocation: true` à l'en-tête
+ferme cette porte automatique — c'est le cas de `questionnaire`, qui ne se déclenche que sur
+`/questionnaire`.
+
+Le nom vient du chemin, jamais de l'en-tête : `commands/analyse.md` donne `/analyse`,
+`skills/vps-ops/SKILL.md` donne `/vps-ops`. Un `SKILL.md` se réduit à un en-tête YAML — `name` et
+`description` — suivi du contenu en Markdown ; l'en-tête d'une commande accepte `description` et
+`argument-hint`. Dans le corps d'une commande, `$ARGUMENTS` reçoit l'intégralité de ce qui suit
+l'invocation, là où `$1` s'arrête au premier mot — une erreur qui passe inaperçue jusqu'au jour où
+l'argument compte plus d'un mot.
+
+### Installer pour un projet plutôt que pour soi
+
+Les chemins ci-dessus valent pour tous les projets de la machine. Les mêmes dossiers placés à la
+racine d'un dépôt — `.claude/skills/` et `.claude/commands/` — ne valent que pour ce projet, mais
+se versionnent avec lui : l'équipe qui clone les a sans rien copier. C'est le bon endroit pour un
+skill qui décrit une procédure propre à un projet plutôt qu'une méthode de travail personnelle.
+
+Pour les skills qu'on écrit soi-même, remplacer la copie par un lien —
+`ln -s "$PWD/skills/<nom>" ~/.claude/skills/<nom>` — évite la dérive silencieuse entre la version
+installée et celle du dépôt, qui finit toujours par arriver quand on corrige un skill en pleine
+session sans le reporter.
 
 ## Ce que ce dépôt ne contient pas
 
