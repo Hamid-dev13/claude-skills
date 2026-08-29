@@ -87,6 +87,24 @@ Le skill inverse l'ordre des opérations — télécharger d'abord, restaurer en
 fichier local — et documente le piège en amont qui brouillait tout : le mode restreint USB rend
 un appareil verrouillé invisible, ce qui est indiscernable d'un port mort.
 
+*Et ce qu'une seconde session lui a appris :* c'est le seul skill du dépôt que j'ai dû corriger
+contre lui-même. Sa première version recommandait `idevicerestore -n -l` pour télécharger le
+firmware sans toucher à l'appareil. Sauf que `-l` doit connaître le modèle, donc exige un appareil
+connecté — or c'est précisément ce qu'un appareil verrouillé ne peut pas être. La procédure
+tournait en rond, et il a fallu sortir le téléchargement de l'outil pour de bon. **Un skill écrit
+après une session reste une hypothèse jusqu'à la deuxième.**
+
+Deux pièges s'y sont ajoutés, tous deux du genre qui fait accuser le matériel :
+
+- **Le `CPID` ne dit pas le modèle.** C'est le code du SoC, et plusieurs appareils le partagent.
+  Un `CPID:8120` lu comme un A14 fait télécharger 10 Go d'IPSW inutilisable. Seul `irecovery -q`
+  fait foi.
+- **Le réseau doit tenir pendant tout le flash, pas seulement pendant le téléchargement.** Le
+  ticket Cryptex1 est demandé aux serveurs Apple *après* que le système de fichiers est écrit à
+  100 %. Une coupure de quelques secondes à cet instant laisse l'appareil figé sur une barre de
+  progression — spectaculaire, et sans gravité : rien n'est cassé, et l'IPSW étant déjà sur disque,
+  la reprise prend six minutes.
+
 ### [`recette-etape`](skills/recette-etape/) — vérifier qu'une étape est finie plutôt que le supposer
 
 La recette au curl d'une feature backend qu'on vient de terminer : écrire les cas et leurs
