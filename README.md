@@ -149,7 +149,7 @@ intitulés en dur en anglais, et un questionnaire part chez un destinataire rée
 pas l'anglais. Un skill dont la sortie est un document à transmettre porte la langue de ce
 document — c'est le seul cas où traduire un skill est autre chose qu'un caprice.
 
-### [`reprise-crash`](skills/reprise-crash/) — rouvrir les discussions ouvertes quand le PC a planté
+### [`reboot`](skills/reboot/) — rouvrir les discussions ouvertes quand le PC a planté
 
 Retrouve les sessions Claude Code qui tournaient au moment du crash, les rouvre chacune dans son
 onglet et leur envoie un message de reprise. Le script vise Linux et le terminal Ptyxis ; ailleurs,

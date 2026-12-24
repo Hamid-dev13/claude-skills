@@ -1,6 +1,6 @@
 ---
-name: reprise-crash
-description: Relance toutes les discussions Claude Code qui étaient ouvertes quand l'ordinateur ou le terminal a planté, chacune dans son onglet, avec un message de reprise. À utiliser dès que l'utilisateur dit « mon PC a crashé », « l'ordi a redémarré », « le terminal est tombé », « relance mes discussions », « relance mes sessions », ou tape /reprise-crash.
+name: reboot
+description: Relance toutes les discussions Claude Code qui étaient ouvertes quand l'ordinateur ou le terminal a planté, chacune dans son onglet, avec un message de reprise. À utiliser dès que l'utilisateur dit « mon PC a crashé », « l'ordi a redémarré », « le terminal est tombé », « relance mes discussions », « relance mes sessions », ou tape /reboot.
 ---
 
 # Reprise après un crash
